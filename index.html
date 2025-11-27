@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness App</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div id="calories-page" class="page active">
+        <h1>Today's Calories</h1>
+        
+        <div class="section calories-remaining">
+            <h2 id="remaining-calories">2,200</h2>
+            <p>remaining</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="eaten-calories">0</div>
+                    <div class="stat-label">eaten</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="burned-calories">0</div>
+                    <div class="stat-label">burned</div>
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <h3>Macronutrients</h3>
+        
+        <div class="section">
+            <div class="macronutrients">
+                <div class="macro-item">
+                    <div class="macro-value" id="protein-left">160</div>
+                    <div class="macro-label">Protein</div>
+                </div>
+                <div class="macro-item">
+                    <div class="macro-value" id="carbs-left">220</div>
+                    <div class="macro-label">Carbs</div>
+                </div>
+            </div>
+            
+            <div class="macronutrients">
+                <div class="macro-item">
+                    <div class="macro-value" id="fat-left">70</div>
+                    <div class="macro-label">Fat</div>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Meals</h3>
+        
+        <div class="section">
+            <div class="meal-header">
+                <div class="meal-name">Breakfast</div>
+                <div class="meal-total" id="breakfast-total">0 kcal</div>
+            </div>
+            <div id="breakfast-items"></div>
+            
+            <div class="add-food" data-meal="breakfast">Add Food</div>
+            
+            <div class="meal-header">
+                <div class="meal-name">Lunch</div>
+                <div class="meal-total" id="lunch-total">0 kcal</div>
+            </div>
+            <div id="lunch-items"></div>
+            
+            <div class="add-food" data-meal="lunch">Add Food</div>
+            
+            <div class="meal-header">
+                <div class="meal-name">Dinner</div>
+                <div class="meal-total" id="dinner-total">0 kcal</div>
+            </div>
+            <div id="dinner-items"></div>
+            
+            <div class="add-food" data-meal="dinner">Add Food</div>
+            
+            <div class="meal-header">
+                <div class="meal-name">Snack</div>
+                <div class="meal-total" id="snack-total">0 kcal</div>
+            </div>
+            <div id="snack-items"></div>
+            
+            <div class="add-food" data-meal="snack">Add Food</div>
+        </div>
+    </div>
+    
+    <div id="steps-page" class="page">
+        <h1>Today</h1>
+        
+        <div class="section goal-progress">
+            <div class="goal-percentage">0%</div>
+            <div class="goal-label">Goal</div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Calories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0.0</div>
+                    <div class="stat-label">km</div>
+                </div>
+            </div>
+        </div>
+        
+        <h3>This Week</h3>
+        
+        <div class="section">
+            <div class="week-grid">
+                <div class="day-cell">Mon</div>
+                <div class="day-cell">Tue</div>
+                <div class="day-cell">Wed</div>
+                <div class="day-cell">Thu</div>
+                <div class="day-cell">Fri</div>
+                <div class="day-cell">Sat</div>
+                <div class="day-cell">Sun</div>
+            </div>
+            
+            <div class="goal-status">Goal met</div>
+            <div class="goal-status">Under goal</div>
+            
+            <hr>
+            
+            <h3>Weekly Average</h3>
+            
+            <div class="weekly-average">
+                <div class="checkbox"></div>
+                <div>steps/day</div>
+            </div>
+            
+            <div class="weekly-average">
+                <div class="checkbox"></div>
+                <div>Keep Going</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="strength-page" class="page">
+        <h1>Progressive Overload</h1>
+        <p>Track your strength gains</p>
+        
+        <button class="log-button" id="log-lift-button">Log Lift</button>
+        
+        <div class="section">
+            <div class="strength-stats">
+                <div class="strength-stat">
+                    <div class="strength-value" id="exercise-count">4</div>
+                    <div class="strength-label">Exercises</div>
+                </div>
+                <div class="strength-stat">
+                    <div class="strength-value" id="session-count">8</div>
+                    <div class="strength-label">Sessions</div>
+                </div>
+                <div class="strength-stat">
+                    <div class="strength-value" id="total-volume">13k</div>
+                    <div class="strength-label">Total Vol</div>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">All Muscles</div>
+            </div>
+        </div>
+        
+        <div class="section" id="exercises-container"></div>
+    </div>
+    
+    <div id="profile-page" class="page">
+        <div class="profile-info">
+            <div class="profile-avatar">A</div>
+            <div class="profile-details">
+                <div class="profile-name">Ali</div>
+                <div class="profile-join-date">Joined Nov 2025</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <div class="profile-value">1k</div>
+                    <div class="profile-label">Calories Logged</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-value">8</div>
+                    <div class="profile-label">Workouts</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-value">47k</div>
+                    <div class="profile-label">Total Steps</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-value">5</div>
+                    <div class="profile-label">Days Tracked</div>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">Nutrition Goals</div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">Steps Tracking</div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-name">Progressive Overload</div>
+            </div>
+            
+            <div class="logout">Log Out</div>
+        </div>
+    </div>
+    
+    <div id="add-food-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Add Food</div>
+                <button class="close-button">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="food-name">Food Name</label>
+                <input type="text" id="food-name" class="form-input" placeholder="Enter food name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="food-calories">Calories</label>
+                <input type="number" id="food-calories" class="form-input" placeholder="Enter calories">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="food-meal">Meal</label>
+                <select id="food-meal" class="form-select">
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snack">Snack</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="cancel-button">Cancel</button>
+                <button class="save-button" id="save-food">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="add-lift-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Log Lift</div>
+                <button class="close-button">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="exercise-name">Exercise Name</label>
+                <input type="text" id="exercise-name" class="form-input" placeholder="Enter exercise name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="exercise-weight">Weight (kg)</label>
+                <input type="number" id="exercise-weight" class="form-input" placeholder="Enter weight">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="exercise-reps">Reps</label>
+                <input type="number" id="exercise-reps" class="form-input" placeholder="Enter reps">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="exercise-sets">Sets</label>
+                <input type="number" id="exercise-sets" class="form-input" placeholder="Enter sets">
+            </div>
+            <div class="form-actions">
+                <button class="cancel-button">Cancel</button>
+                <button class="save-button" id="save-lift">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bottom-nav">
+        <div class="nav-item active" data-page="calories-page">
+            <span>Home</span>
+        </div>
+        <div class="nav-item" data-page="steps-page">
+            <span>Steps</span>
+        </div>
+        <div class="nav-item" data-page="strength-page">
+            <span>Strength</span>
+        </div>
+        <div class="nav-item" data-page="profile-page">
+            <span>Profile</span>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+FitTrack App
+
+A responsive web application for tracking calories, steps, strength training, and profile information.
+Features
+
+- Calories Tracking: Log your daily food intake and monitor remaining calories
+- Steps Tracking: View your daily step count and weekly progress
+- Strength Training: Log your lifts and track progressive overload
+- Profile: View your fitness statistics and goals
+
+ Pages
+
+1. Home/Calories: Track daily calorie intake with meal breakdown
+2. Steps: Monitor step count and weekly activity
+3. Strength: Log and track weightlifting progress
+4. Profile: View user statistics and settings
+
+ Technologies Used
+
+- HTML5
+- CSS3 (with CSS Variables for theming)
+- Vanilla JavaScript
+- Responsive Design
+
+How to Use
+
+1. Clone the repository
+2. Open `index.html` in a web browser
+3. Navigate between pages using the bottom navigation
+4. Add food items by clicking "+ Add Food" in any meal section
+5. Log lifts by clicking "+ Log Lift" on the Strength page
+
+Features
+
+- Add/delete food items with calorie tracking
+- Log strength training exercises with sets, reps, and weight
+- Automatic calculation of estimated 1RM
+- Responsive design optimized for mobile devices
+- Clean, modern UI matching iOS design patterns
+
+
+
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
+
+ 

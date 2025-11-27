@@ -1,0 +1,589 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+:root {
+    --primary: #007AFF;
+    --background: #F2F2F7;
+    --card-bg: #FFFFFF;
+    --text-primary: #000000;
+    --text-secondary: #8E8E93;
+    --text-tertiary: #C7C7CC;
+    --separator: #C6C6C8;
+    --green: #34C759;
+    --red: #FF3B30;
+    --orange: #FF9500;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px 16px 70px;
+    min-height: 100vh;
+    position: relative;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 20px 0 12px;
+}
+
+.section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.calories-remaining {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.calories-remaining p {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 16px 0;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: var(--separator);
+    margin: 16px 0;
+}
+
+.macronutrients {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.macro-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+}
+
+.macro-value {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.macro-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.meals {
+    margin-top: 20px;
+}
+
+.meal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--separator);
+}
+
+.meal-item:last-child {
+    border-bottom: none;
+}
+
+.meal-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.meal-name {
+    font-weight: 500;
+}
+
+.meal-details {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.meal-calories {
+    font-weight: 500;
+}
+
+.add-food {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    color: var(--primary);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.add-food::before {
+    content: "+";
+    margin-right: 4px;
+    font-size: 18px;
+}
+
+.goal-progress {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.goal-percentage {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.goal-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    background: #E5E5EA;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.goal-status {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.goal-status::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 8px;
+}
+
+.weekly-average {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--separator);
+    border-radius: 4px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.strength-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 16px 0;
+}
+
+.strength-stat {
+    text-align: center;
+}
+
+.strength-value {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.strength-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.exercise-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--separator);
+}
+
+.exercise-item:last-child {
+    border-bottom: none;
+}
+
+.exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.exercise-name {
+    font-weight: 500;
+}
+
+.exercise-date {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.exercise-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.exercise-weight {
+    font-weight: 500;
+}
+
+.exercise-sessions {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.exercise-best {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.best-label {
+    color: var(--text-secondary);
+}
+
+.best-value {
+    font-weight: 500;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 16px 0;
+}
+
+.profile-stat {
+    text-align: center;
+}
+
+.profile-value {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.profile-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    background: #E5E5EA;
+    margin-right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--text-secondary);
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.profile-join-date {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--separator);
+}
+
+.feature-item:last-child {
+    border-bottom: none;
+}
+
+.feature-name {
+    flex: 1;
+}
+
+.logout {
+    color: var(--red);
+    font-weight: 500;
+    text-align: center;
+    padding: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card-bg);
+    border-top: 1px solid var(--separator);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    max-width: 400px;
+    margin: 0 auto;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.nav-item.active {
+    color: var(--primary);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.log-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px auto;
+    cursor: pointer;
+}
+
+.log-button::before {
+    content: "+";
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 340px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--separator);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.form-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--separator);
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.cancel-button {
+    background: none;
+    border: 1px solid var(--separator);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-right: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.save-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.food-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--separator);
+}
+
+.food-item:last-child {
+    border-bottom: none;
+}
+
+.food-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.food-name {
+    font-weight: 500;
+}
+
+.food-calories {
+    font-weight: 500;
+}
+
+.delete-button {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.meal-total {
+    font-weight: 500;
+}
